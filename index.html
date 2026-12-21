@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coleta de Dados - Restaurante (Agente 1)</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f4f5; color: #18181b; margin: 0; padding: 20px; line-height: 1.5; }
+    .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    .subtitle { color: #52525b; margin-bottom: 24px; font-size: 0.95rem; }
+    fieldset { border: 1px solid #e4e4e7; border-radius: 8px; padding: 18px; margin-bottom: 20px; }
+    legend { font-weight: 600; padding: 0 8px; color: #18181b; font-size: 1.05rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 500; margin-top: 12px; margin-bottom: 4px; color: #3f3f46; }
+    input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 0.95rem; background: #fff;
+    }
+    textarea { resize: vertical; min-height: 70px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin-top: 10px; cursor: pointer; }
+    .item-box { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 6px; padding: 12px; margin-top: 12px; position: relative; }
+    .image-upload { margin-top: 8px; }
+    .image-drop-zone { min-height: 92px; border: 2px dashed #a1a1aa; border-radius: 8px; padding: 16px; display: flex; align-items: center; justify-content: center; text-align: center; color: #52525b; background: #fafafa; transition: border-color 0.15s, background 0.15s; }
+    .image-drop-zone.is-dragging { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .image-upload .btn { margin-top: 8px; }
+    .image-preview { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .image-preview:empty { display: none; }
+    .image-preview-item { width: 110px; margin: 0; }
+    .image-preview-item img { display: block; width: 110px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid #e4e4e7; }
+    .image-preview-item figcaption { overflow-wrap: anywhere; font-size: 0.75rem; color: #52525b; margin-top: 3px; }
+    .image-status { color: #b91c1c; font-size: 0.85rem; margin: 6px 0 0; }
+    .image-input { display: none; }
+    .btn { background: #18181b; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 0.9rem; margin-top: 12px; }
+    .btn:hover { background: #27272a; }
+    .btn-secondary { background: #e4e4e7; color: #18181b; }
+    .btn-secondary:hover { background: #d4d4d8; }
+    .btn-remove { background: #fee2e2; color: #b91c1c; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; position: absolute; top: 10px; right: 10px; }
+    .btn-primary-lg { width: 100%; padding: 14px; font-size: 1rem; background: #2563eb; margin-top: 20px; }
+    .btn-primary-lg:hover { background: #1d4ed8; }
+    #output-section { display: none; margin-top: 30px; padding-top: 20px; border-top: 2px solid #e4e4e7; }
+    #resultado { width: 100%; min-height: 350px; font-family: monospace; font-size: 0.85rem; background: #18181b; color: #f4f4f5; padding: 16px; border-radius: 8px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 600px) { .row, .row-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📋 Formulário de Coleta — Agente 1</h1>
+  <p class="subtitle">Preencha as informações do restaurante. No final, clique em <strong>Gerar Documento</strong> para copiar e colar direto no Agente 1.</p>
+
+  <form id="form-restaurante">
+    <!-- 1. DADOS BÁSICOS -->
+    <fieldset>
+      <legend>1. Dados Básicos</legend>
+      <div class="row">
+        <div>
+          <label>Nome oficial do restaurante</label>
+          <input type="text" id="nome" placeholder="Ex: Cantina Bella Vista">
+        </div>
+        <div>
+          <label>Slogan (se tiver)</label>
+          <input type="text" id="slogan" placeholder="Ex: O sabor da Itália na sua mesa">
+        </div>
+      </div>
+
+      <label>Endereço completo (Rua, nº, bairro, cidade, estado e CEP)</label>
+      <input type="text" id="endereco" placeholder="Ex: Rua das Flores, 123 - Centro, Valinhos/SP, 13270-000">
+
+      <div class="row">
+        <div>
+          <label>WhatsApp</label>
+          <input type="text" id="whatsapp" placeholder="Ex: (19) 99999-9999">
+        </div>
+        <div>
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="contato@restaurante.com">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Instagram</label>
+          <input type="text" id="instagram" placeholder="@restaurante">
+        </div>
+        <div>
+          <label>Facebook</label>
+          <input type="text" id="facebook" placeholder="facebook.com/restaurante">
+        </div>
+      </div>
+
+      <label>Horários de funcionamento por dia da semana</label>
+      <textarea id="horarios" placeholder="Ex: Seg: Fechado | Ter a Sex: 18h às 23h | Sáb e Dom: 12h às 23h"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Modo de atendimento</label>
+          <select id="modo">
+            <option value="Ambos (Delivery e Reservas)">Ambos (Delivery e Reservas)</option>
+            <option value="Apenas Delivery / Retirada">Apenas Delivery / Retirada</option>
+            <option value="Apenas Reservas">Apenas Reservas</option>
+          </select>
+        </div>
+        <div>
+          <label>Ambientes para reserva (se houver)</label>
+          <input type="text" id="ambientes" placeholder="Ex: Salão principal, Varanda, Jardim">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2. SOBRE E IMAGENS -->
+    <fieldset>
+      <legend>2. Sobre e Imagens</legend>
+      <label>História da casa e principais diferenciais</label>
+      <textarea id="historia" placeholder="Conte um pouco da história, origem, diferenciais (ex: massa artesanal, ingredientes locais)..."></textarea>
+
+      <label>Imagens do restaurante (logo, fachada, ambientes etc.)</label>
+      <div class="image-upload" data-multiple="true">
+        <input class="image-input" type="file" accept="image/*" multiple>
+        <div class="image-drop-zone">Arraste as imagens para cá</div>
+        <button type="button" class="btn btn-secondary image-select">Selecionar imagens</button>
+        <div class="image-preview" aria-live="polite"></div>
+        <p class="image-status" role="status"></p>
+      </div>
+    </fieldset>
+
+    <!-- 3. AVALIAÇÕES -->
+    <fieldset>
+      <legend>3. Avaliações</legend>
+      <label class="checkbox-label">
+        <input type="checkbox" id="autorizacao"> Confirmo que o restaurante tem autorização para publicar os nomes e textos abaixo.
+      </label>
+      <div id="lista-avaliacoes"></div>
+      <button type="button" class="btn btn-secondary" onclick="addAvaliacao()">+ Adicionar Avaliação</button>
+    </fieldset>
+
+    <!-- 4. CARDÁPIO -->
+    <fieldset>
+      <legend>4. Cardápio</legend>
+      <div id="lista-cardapio"></div>
+      <button type="button" class="btn btn-secondary" onclick="addPrato()">+ Adicionar Prato / Bebida</button>
+    </fieldset>
+
+    <!-- 5. EVENTOS -->
+    <fieldset>
+      <legend>5. Eventos (se houver)</legend>
+      <div id="lista-eventos"></div>
+      <button type="button" class="btn btn-secondary" onclick="addEvento()">+ Adicionar Evento</button>
+    </fieldset>
+
+    <!-- 6. DELIVERY E RESERVAS -->
+    <fieldset>
+      <legend>6. Pedidos/Delivery e Reservas</legend>
+      <label>Delivery / Retirada (modalidades, regiões atendidas, taxas, horários e regras)</label>
+      <textarea id="delivery" placeholder="Ex: Entrega e retirada. Atendemos raio de 5km, taxa fixa R$ 8,00. Pedido mínimo R$ 40,00."></textarea>
+
+      <label>Reservas (regras de atendimento e contato que recebe as solicitações)</label>
+      <textarea id="reservas" placeholder="Ex: Tolerância de 15 minutos. Reservas pelo WhatsApp para grupos acima de 4 pessoas."></textarea>
+    </fieldset>
+
+    <!-- 7. ESTILO VISUAL -->
+    <fieldset>
+      <legend>7. Estilo Visual</legend>
+      <div class="row">
+        <div>
+          <label>Estilo do restaurante</label>
+          <input type="text" id="estilo" placeholder="Ex: Rústico acolhedor, Moderno, Cantina italiana...">
+        </div>
+        <div>
+          <label>Paleta de cores (códigos ou descrição)</label>
+          <input type="text" id="paleta" placeholder="Ex: Preto, dourado e bege (ou vou anexar foto no chat)">
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="button" class="btn btn-primary-lg" onclick="gerarDocumento()">Gerar Documento para o Agente 1</button>
+  </form>
+
+  <!-- RESULTADO -->
+  <div id="output-section">
+    <h2>✅ Documento Pronto</h2>
+    <p class="subtitle">Copie o texto abaixo e cole no chat do <strong>Agente 1</strong> (junto com as fotos do restaurante, se tiver).</p>
+    <textarea id="resultado" readonly></textarea>
+    <div class="actions">
+      <button type="button" class="btn" onclick="copiarTexto()">Copiar Tudo</button>
+      <button type="button" class="btn btn-secondary" onclick="baixarTxt()">Baixar em .TXT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function addAvaliacao() {
+    const div = document.createElement('div');
+    div.className = 'item-box avaliacao-item';
+    div.innerHTML = `
+      <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remover</button>
+      <div class="row">
+        <div><label>Nome do cliente</label><input type="text" class="av-nome" placeholder="Ex: Maria S."></div>
+        <div><label>Nota (1 a 5)</label><input type="number" class="av-nota" min="1" max="5" value="5"></div>
+      </div>
+      <label>Comentário</label>
+      <textarea class="av-texto" placeholder="O que o cliente escreveu..."></textarea>
+    `;
+    document.getElementById('lista-avaliacoes').appendChild(div);
+  }
+
+  function addPrato() {
+    const div = document.createElement('div');
+    div.className = 'item-box prato-item';
+    div.innerHTML = `
+      <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remover</button>
+      <div class="row-3">
+        <div><label>Nome do prato/bebida</label><input type="text" class="pr-nome" placeholder="Ex: Risoto de Funghi"></div>
+        <div><label>Categoria</label><input type="text" class="pr-cat" placeholder="Ex: Principais"></div>
+        <div><label>Preço</label><input type="text" class="pr-preco" placeholder="R$ 68,00"></div>
+      </div>
+      <label>Descrição</label>
+      <textarea class="pr-desc" placeholder="Ingredientes e detalhes..."></textarea>
+      <div class="row">
+        <div>
+          <label>Foto do prato (opcional)</label>
+          <div class="image-upload" data-multiple="false">
+            <input class="image-input" type="file" accept="image/*">
+            <div class="image-drop-zone">Arraste uma imagem para cá</div>
+            <button type="button" class="btn btn-secondary image-select">Selecionar imagem</button>
+            <div class="image-preview" aria-live="polite"></div>
+            <p class="image-status" role="status"></p>
+          </div>
+        </div>
+        <div style="padding-top: 24px;">
+          <label class="checkbox-label"><input type="checkbox" class="pr-destaque"> Destaque na Home</label>
+          <label class="checkbox-label" style="margin-left: 12px;"><input type="checkbox" class="pr-disp" checked> Disponível</label>
+        </div>
+      </div>
+    `;
+    document.getElementById('lista-cardapio').appendChild(div);
+  }
+
+  function addEvento() {
+    const div = document.createElement('div');
+    div.className = 'item-box evento-item';
+    div.innerHTML = `
+      <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remover</button>
+      <div class="row">
+        <div><label>Título do evento</label><input type="text" class="ev-titulo" placeholder="Ex: Noite do Jazz"></div>
+        <div><label>Data</label><input type="date" class="ev-data"></div>
+      </div>
+      <label>Descrição</label>
+      <textarea class="ev-desc" placeholder="Detalhes do evento..."></textarea>
+      <label>Foto do evento (opcional)</label>
+      <div class="image-upload" data-multiple="false">
+        <input class="image-input" type="file" accept="image/*">
+        <div class="image-drop-zone">Arraste uma imagem para cá</div>
+        <button type="button" class="btn btn-secondary image-select">Selecionar imagem</button>
+        <div class="image-preview" aria-live="polite"></div>
+        <p class="image-status" role="status"></p>
+      </div>
+    `;
+    document.getElementById('lista-eventos').appendChild(div);
+  }
+
+  function arquivosDaArea(area) {
+    return area._files || [];
+  }
+
+  function atualizarImagens(area, arquivos) {
+    const aceitaVarios = area.dataset.multiple === 'true';
+    const imagens = Array.from(arquivos).filter(arquivo => arquivo.type.startsWith('image/'));
+    const status = area.querySelector('.image-status');
+    area._files = aceitaVarios ? imagens : imagens.slice(0, 1);
+    status.textContent = arquivos.length > imagens.length
+      ? 'Alguns arquivos foram ignorados. Selecione somente imagens.'
+      : (!aceitaVarios && imagens.length > 1 ? 'Só a primeira imagem foi selecionada.' : '');
+
+    const preview = area.querySelector('.image-preview');
+    (area._objectUrls || []).forEach(url => URL.revokeObjectURL(url));
+    area._objectUrls = [];
+    preview.replaceChildren();
+
+    area._files.forEach(arquivo => {
+      const url = URL.createObjectURL(arquivo);
+      area._objectUrls.push(url);
+      const figure = document.createElement('figure');
+      figure.className = 'image-preview-item';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = `Prévia de ${arquivo.name}`;
+      const caption = document.createElement('figcaption');
+      caption.textContent = arquivo.name;
+      figure.append(img, caption);
+      preview.appendChild(figure);
+    });
+  }
+
+  document.addEventListener('click', event => {
+    const botao = event.target.closest('.image-select');
+    if (botao) botao.parentElement.querySelector('.image-input').click();
+  });
+
+  document.addEventListener('change', event => {
+    if (event.target.matches('.image-input')) {
+      atualizarImagens(event.target.closest('.image-upload'), event.target.files);
+    }
+  });
+
+  document.addEventListener('dragover', event => {
+    const zona = event.target.closest('.image-drop-zone');
+    if (!zona) return;
+    event.preventDefault();
+    zona.classList.add('is-dragging');
+  });
+
+  document.addEventListener('dragleave', event => {
+    const zona = event.target.closest('.image-drop-zone');
+    if (zona && !zona.contains(event.relatedTarget)) zona.classList.remove('is-dragging');
+  });
+
+  document.addEventListener('drop', event => {
+    const zona = event.target.closest('.image-drop-zone');
+    if (!zona) return;
+    event.preventDefault();
+    zona.classList.remove('is-dragging');
+    atualizarImagens(zona.closest('.image-upload'), event.dataTransfer.files);
+  });
+
+  function v(id) {
+    return document.getElementById(id).value.trim() || 'Não informado';
+  }
+
+  function gerarDocumento() {
+    let txt = `DADOS DO RESTAURANTE PARA O AGENTE 1\n`;
+    txt += `====================================\n\n`;
+
+    txt += `1. DADOS BÁSICOS\n`;
+    txt += `- Nome oficial: ${v('nome')}\n`;
+    txt += `- Slogan: ${v('slogan')}\n`;
+    txt += `- Endereço: ${v('endereco')}\n`;
+    txt += `- WhatsApp: ${v('whatsapp')}\n`;
+    txt += `- E-mail: ${v('email')}\n`;
+    txt += `- Instagram: ${v('instagram')}\n`;
+    txt += `- Facebook: ${v('facebook')}\n`;
+    txt += `- Horários:\n${v('horarios')}\n`;
+    txt += `- Modo de atendimento: ${v('modo')}\n`;
+    txt += `- Ambientes para reserva: ${v('ambientes')}\n\n`;
+
+    txt += `2. SOBRE E IMAGENS\n`;
+    txt += `- História e diferenciais:\n${v('historia')}\n`;
+    const imagensRestaurante = arquivosDaArea(document.querySelector('#form-restaurante .image-upload'));
+    txt += `- Imagens enviadas/arquivos:\n${imagensRestaurante.length ? imagensRestaurante.map(arquivo => arquivo.name).join(', ') : 'Não informado'}\n\n`;
+
+    txt += `3. AVALIAÇÕES\n`;
+    txt += `- Autorização confirmada: ${document.getElementById('autorizacao').checked ? 'Sim' : 'Não / Pendente'}\n`;
+    const avs = document.querySelectorAll('.avaliacao-item');
+    if (avs.length === 0) {
+      txt += `- Nenhuma avaliação informada.\n`;
+    } else {
+      avs.forEach((item, i) => {
+        const nome = item.querySelector('.av-nome').value.trim() || 'Anônimo';
+        const nota = item.querySelector('.av-nota').value || '5';
+        const texto = item.querySelector('.av-texto').value.trim() || '';
+        txt += `  ${i+1}. ${nome} (${nota}/5): "${texto}"\n`;
+      });
+    }
+    txt += `\n`;
+
+    txt += `4. CARDÁPIO\n`;
+    const pratos = document.querySelectorAll('.prato-item');
+    if (pratos.length === 0) {
+      txt += `- Nenhum item informado.\n`;
+    } else {
+      pratos.forEach((item, i) => {
+        const nome = item.querySelector('.pr-nome').value.trim() || 'Sem nome';
+        const cat = item.querySelector('.pr-cat').value.trim() || 'Geral';
+        const preco = item.querySelector('.pr-preco').value.trim() || 'A consultar';
+        const desc = item.querySelector('.pr-desc').value.trim() || '';
+        const imagens = arquivosDaArea(item.querySelector('.image-upload'));
+        const foto = imagens.length ? imagens.map(arquivo => arquivo.name).join(', ') : 'Sem foto';
+        const dest = item.querySelector('.pr-destaque').checked ? 'Sim' : 'Não';
+        const disp = item.querySelector('.pr-disp').checked ? 'Sim' : 'Não';
+        txt += `  ${i+1}. [${cat}] ${nome} - ${preco}\n`;
+        txt += `     Descrição: ${desc}\n`;
+        txt += `     Foto: ${foto} | Destaque: ${dest} | Disponível: ${disp}\n`;
+      });
+    }
+    txt += `\n`;
+
+    txt += `5. EVENTOS\n`;
+    const evs = document.querySelectorAll('.evento-item');
+    if (evs.length === 0) {
+      txt += `- Nenhum evento programado.\n`;
+    } else {
+      evs.forEach((item, i) => {
+        const titulo = item.querySelector('.ev-titulo').value.trim() || 'Sem título';
+        const data = item.querySelector('.ev-data').value || 'Data a definir';
+        const desc = item.querySelector('.ev-desc').value.trim() || '';
+        const imagens = arquivosDaArea(item.querySelector('.image-upload'));
+        const foto = imagens.length ? imagens.map(arquivo => arquivo.name).join(', ') : 'Sem foto';
+        txt += `  ${i+1}. ${titulo} (${data}) - Foto: ${foto}\n     ${desc}\n`;
+      });
+    }
+    txt += `\n`;
+
+    txt += `6. PEDIDOS / DELIVERY E RESERVAS\n`;
+    txt += `- Delivery / Retirada:\n${v('delivery')}\n`;
+    txt += `- Reservas:\n${v('reservas')}\n\n`;
+
+    txt += `7. ESTILO VISUAL\n`;
+    txt += `- Estilo: ${v('estilo')}\n`;
+    txt += `- Paleta de cores: ${v('paleta')}\n`;
+
+    document.getElementById('resultado').value = txt;
+    const out = document.getElementById('output-section');
+    out.style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copiarTexto() {
+    const textarea = document.getElementById('resultado');
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value);
+    alert('Texto copiado! Agora é só colar no Agente 1.');
+  }
+
+  function baixarTxt() {
+    const texto = document.getElementById('resultado').value;
+    const nome = (document.getElementById('nome').value.trim() || 'restaurante').toLowerCase().replace(/\s+/g, '-');
+    const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `dados-${nome}.txt`;
+    link.click();
+  }
+</script>
+</body>
+</html>
