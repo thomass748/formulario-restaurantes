@@ -103,10 +103,6 @@
             <option value="Apenas Reservas">Apenas Reservas</option>
           </select>
         </div>
-        <div>
-          <label>Ambientes para reserva (se houver)</label>
-          <input type="text" id="ambientes" placeholder="Ex: Salão principal, Varanda, Jardim">
-        </div>
       </div>
     </fieldset>
 
@@ -155,9 +151,6 @@
       <legend>6. Pedidos/Delivery e Reservas</legend>
       <label>Delivery / Retirada (modalidades, regiões atendidas, taxas, horários e regras)</label>
       <textarea id="delivery" placeholder="Ex: Entrega e retirada. Atendemos raio de 5km, taxa fixa R$ 8,00. Pedido mínimo R$ 40,00."></textarea>
-
-      <label>Reservas (regras de atendimento e contato que recebe as solicitações)</label>
-      <textarea id="reservas" placeholder="Ex: Tolerância de 15 minutos. Reservas pelo WhatsApp para grupos acima de 4 pessoas."></textarea>
     </fieldset>
 
     <!-- 7. ESTILO VISUAL -->
@@ -343,7 +336,6 @@
     txt += `- Facebook: ${v('facebook')}\n`;
     txt += `- Horários:\n${v('horarios')}\n`;
     txt += `- Modo de atendimento: ${v('modo')}\n`;
-    txt += `- Ambientes para reserva: ${v('ambientes')}\n\n`;
 
     txt += `2. SOBRE E IMAGENS\n`;
     txt += `- História e diferenciais:\n${v('historia')}\n`;
@@ -404,7 +396,6 @@
 
     txt += `6. PEDIDOS / DELIVERY E RESERVAS\n`;
     txt += `- Delivery / Retirada:\n${v('delivery')}\n`;
-    txt += `- Reservas:\n${v('reservas')}\n\n`;
 
     txt += `7. ESTILO VISUAL\n`;
     txt += `- Estilo: ${v('estilo')}\n`;
